@@ -1,0 +1,1797 @@
+/* src/main.css */
+
+:root {
+  /* Color Palette */
+  --bg-midnight: #0a192f;       /* Deep Midnight Navy */
+  --bg-card: #112240;           /* Slightly lighter navy for cards */
+  --bg-card-hover: #1d2d50;     /* Hover state */
+  --text-primary: #e6f1ff;      /* White/Off-white for headings */
+  --text-secondary: #8892b0;    /* Muted blue-gray for body text */
+  --accent-color: #64ffda;      /* Cyan/Teal accent (often used in fintech) */
+  --border-color: #233554;      /* Subtle border */
+  --shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-midnight);
+}
+
+/* Main Dashboard Container */
+.dashboard-container {
+  background-color: var(--bg-midnight);
+  min-height: 100vh;
+  padding: 2.5rem;
+  color: var(--text-primary);
+}
+
+/* The Main Welcome Card */
+.welcome-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- NEW/UPDATED HEADER STYLES --- */
+
+/* Flex container for Logo + Title */
+.dashboard-header-container {
+  display: flex;
+  flex-direction: column; /* Stacks Logo on top of Text */
+  align-items: center;    /* Centers items horizontally */
+  justify-content: center;
+  gap: 1.5rem;            /* Adds space between the Logo and the Title */
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Logo: Increased size */
+.dashboard-logo {
+  height: 150px;          /* Increased from 48px to 120px */
+  width: auto;            /* Maintains aspect ratio */
+  display: block;
+}
+
+/* Title: Centered styling */
+.dashboard-title {
+  font-size: 2.25rem;     /* Slightly larger for better balance with large logo */
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Subtitle: Centered to match the new layout */
+.dashboard-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 700px;
+  
+  /* Center the block itself and the text inside it */
+  margin: 0 auto; 
+  text-align: center;
+}
+
+/* Grid Layout for Feature Cards */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Responsive Breakpoint */
+@media (min-width: 640px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Individual Feature Cards */
+.feature-card {
+  background-color: rgba(255, 255, 255, 0.03); /* Very subtle transparency */
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.feature-card:hover {
+  background-color: var(--bg-card-hover);
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+}
+
+.feature-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check-icon {
+  color: var(--accent-color);
+}
+
+.feature-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+
+/* ... existing styles ... */
+
+/* --- APP LAYOUT STYLES --- */
+
+.app-layout {
+  /* Matches the Dashboard Midnight Theme */
+  background-color: var(--bg-midnight);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  
+  /* Adds a very subtle gradient at the top for a premium "Banking" feel */
+  background-image: linear-gradient(to bottom, #112240, var(--bg-midnight) 400px);
+}
+
+.main-content-wrapper {
+  flex: 1; /* Ensures this section grows to fill screen height */
+  width: 100%;
+  max-width: 1400px; /* Dashboards benefit from slightly wider layouts */
+  margin: 0 auto;    /* Centers the content */
+  padding: 2rem 1.5rem; /* Spacing around the edges */
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .main-content-wrapper {
+    padding: 1rem;
+  }
+}
+
+
+/* --- HEADER COMPONENT STYLES --- */
+
+.header-glass {
+  /* Semi-transparent Midnight Navy */
+  background-color: rgba(10, 25, 47, 0.9);
+  /* Blur effect for the content scrolling behind it */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border-bottom: 1px solid var(--border-color);
+  
+  /* Sticky Positioning */
+  position: sticky;
+  /* IMPORTANT: If your Navbar is fixed height (e.g., 64px), change top to 64px */
+  top: 0; 
+  z-index: 30;
+  width: 100%;
+}
+
+.header-content {
+  max-width: 1400px; /* Matches main-content-wrapper width */
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Status Badge (The pill shape) */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(100, 255, 218, 0.08); /* Very faint accent color background */
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 9999px; /* Full pill shape */
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-color); /* Cyan text */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* The pulsing green/cyan dot */
+.status-dot {
+  height: 8px;
+  width: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-color); /* Glow effect */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+
+
+
+/* --- NAVBAR STYLES (Updated with Logo & Dropdown) --- */
+
+.navbar-glass {
+  /* Dark Midnight background with transparency */
+  background-color: rgba(10, 25, 47, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 70px; /* Fixed height for consistency */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- BRAND / LOGO AREA --- */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* Updated: Logo Image Sizing */
+.nav-logo-image {
+  height: 45px; /* Adjust based on your logo's aspect ratio */
+  width: auto;
+  display: block;
+}
+
+/* --- CENTER NAVIGATION LINKS --- */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  
+  /* Absolute positioning to ensure perfect centering regardless of logo width */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-color);
+}
+
+/* The active indicator (underline animation) */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active state class applied by React Router */
+.nav-link.active-link {
+  color: var(--text-primary);
+}
+.nav-link.active-link::after {
+  width: 100%;
+}
+
+/* --- RIGHT ACTIONS & PROFILE DROPDOWN --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* --- PROFILE DROPDOWN STYLES --- */
+
+.profile-dropdown-container {
+  position: relative;
+}
+
+/* --- UPDATED PROFILE TRIGGER STYLES --- */
+
+/* Trigger Button (Name + Avatar + Arrow) */
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Space between elements */
+  cursor: pointer;
+  padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+  border-radius: 30px;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: 1px solid transparent;
+  /* Ensure it doesn't get too crammed */
+  min-width: max-content;
+}
+
+.profile-trigger:hover,
+.profile-trigger[aria-expanded="true"] {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Name Text Container */
+.profile-trigger .text-right {
+   /* Prevents name from wrapping to two lines */
+  white-space: nowrap;
+}
+
+/* Name Text styling */
+.profile-trigger span {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+/* Avatar Circle - FIXED CIRCLE SHAPE */
+.profile-avatar {
+  /* Fixed dimensions for a perfect circle */
+  width: 38px;
+  height: 38px;
+  /* Prevents it from being squashed by flexbox */
+  flex-shrink: 0;
+  
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color) 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  border: 2px solid rgba(255, 255, 255, 0.1); /* Optional: subtle border ring */
+}
+/* Name Text styling */
+.profile-trigger span {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+/* --- THE DROPDOWN MENU --- */
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px); /* Precise spacing from trigger */
+  right: 0;
+  width: 240px; /* Slightly wider for better readability */
+  
+  /* Glassmorphism & Dark Theme */
+  background-color: rgba(17, 34, 64, 0.95); /* var(--bg-card) with opacity */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border: 1px solid rgba(100, 255, 218, 0.15); /* Subtle accent border */
+  border-radius: 12px;
+  
+  /* Deep shadow for elevation */
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; /* Spacing between items */
+  
+  /* Animation Defaults */
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  pointer-events: none;
+  transform-origin: top right;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dropdown-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Dropdown Header (User Info) */
+.dropdown-header {
+  padding: 1rem 1rem 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-user-name {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dropdown-user-role {
+  display: block;
+  color: var(--accent-color); /* Highlight role in accent color */
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Dropdown Items (Links) */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover State for Items */
+.dropdown-item:hover {
+  background-color: rgba(100, 255, 218, 0.08); /* Faint accent bg */
+  color: var(--accent-color);
+  transform: translateX(2px); /* Subtle slide right */
+}
+
+/* Separate styling for Logout to make it distinct */
+.dropdown-item.logout-btn {
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0 0 8px 8px; /* Round bottom corners only if at bottom */
+}
+
+.dropdown-item.logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1); /* Red tint for logout */
+  color: #f87171; /* Light red text */
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none; /* Hide center links on mobile */
+  }
+  .profile-trigger span {
+    display: none; /* Hide name on mobile, show only avatar */
+  }
+}
+
+
+/* --- BANK CARD GRID SYSTEM --- */
+.banks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem; /* Moved down a little as requested */
+}
+
+.bank-card-premium {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+}
+
+.bank-card-premium:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+}
+
+.bank-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bank-icon-large {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #233554, #112240);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.bank-status-pill {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-active {
+  background-color: rgba(16, 185, 129, 0.1); /* Green tint */
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.bank-details h3 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.bank-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bank-actions {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  gap: 1rem;
+}
+
+.action-btn-outline {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn-outline:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+/* --- IMPROVED MODAL & SEARCH STYLES --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 25, 47, 0.7); /* Slightly more transparent backdrop */
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  background-color: #112240; /* Clean flat color instead of gradient */
+  border: 1px solid #233554;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px; /* Reduced radius for sharper look */
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative; /* Needed for absolute close button */
+}
+
+/* FIXED: Close Button Styles */
+.modal-close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent !important; /* Force remove white bg */
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+  color: white;
+}
+
+/* REFINED: Search Bar Area */
+.search-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 92%;
+  height: 50px; /* Fixed height for consistency */
+  background-color: #0a192f; /* Darker contrast against modal */
+  border: 1px solid #233554; /* Thin, subtle border */
+  color: white;
+  padding: 0 1rem 0 3rem; /* Left padding makes room for icon */
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* Sleek Focus State */
+.search-input:focus {
+  border-color: var(--accent-color);
+  background-color: #0f2440;
+  box-shadow: 0 0 0 1px rgba(100, 255, 218, 0.1); /* Very subtle glow */
+}
+
+.search-icon-absolute {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* When typing, highlight icon */
+.search-input:focus + .search-icon-absolute {
+  color: var(--accent-color);
+}
+
+/* Popular Banks Grid */
+.popular-banks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.popular-bank-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: rgba(255,255,255,0.02);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 1.25rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.popular-bank-item:hover {
+  background-color: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.popular-bank-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a192f;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* Result List Items */
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.search-result-item:hover {
+  background-color: rgba(100, 255, 218, 0.08);
+}
+
+.search-result-arrow {
+  width: 20px !important;       /* Force width */
+  height: 20px !important;      /* Force height */
+  min-width: 20px;              /* Prevent shrinking */
+  color: var(--accent-color);   /* Cyan color */
+  margin-left: auto;            /* Push to the far right */
+  display: block;
+}
+
+/* Premium Action Button */
+.btn-glow {
+  background: linear-gradient(135deg, #64ffda 0%, #55d4b3 100%); /* Cyan Gradient */
+  color: #0a192f; /* Dark text for contrast */
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  
+  /* Initial Soft Glow */
+  box-shadow: 0 4px 15px rgba(100, 255, 218, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-glow:hover {
+  /* Lift and Stronger Glow */
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(100, 255, 218, 0.4);
+  background: linear-gradient(135deg, #64ffda 0%, #64ffda 100%);
+}
+
+.btn-glow svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-glow:hover svg {
+  transform: rotate(90deg); /* Rotates the plus sign on hover */
+}
+
+
+/* --- SUPPORT PAGE STYLES --- */
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.support-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  background-color: var(--bg-card-hover);
+}
+
+.support-icon-box {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(100, 255, 218, 0.1);
+  color: var(--accent-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* FAQ Accordion Styling */
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 1rem;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item summary {
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+.faq-item summary:hover {
+  color: var(--accent-color);
+}
+
+
+/* --- PREMIUM FORM STYLES --- */
+
+.premium-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+
+/* The Input Fields */
+.premium-input {
+  width: 100%;
+  background-color: rgba(2, 12, 27, 0.4); /* Darker than card */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover State */
+.premium-input:hover {
+  border-color: rgba(100, 255, 218, 0.3);
+  background-color: rgba(2, 12, 27, 0.6);
+}
+
+/* Focus State (The Glow) */
+.premium-input:focus {
+  border-color: var(--accent-color);
+  background-color: rgba(2, 12, 27, 0.8);
+  box-shadow: 0 0 0 4px rgba(100, 255, 218, 0.1);
+}
+
+/* Focus within the group highlights the label */
+.input-group:focus-within .premium-label {
+  color: var(--accent-color);
+}
+
+/* Success Message Container */
+.success-message-box {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.support-icon-box svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: block;
+}
+
+.welcome-card svg {
+  width: 20px;
+  height: 20px;
+}
+
+.input-group svg {
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.btn-glow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.animate-fadeIn svg {
+  width: 32px;
+  height: 32px;
+}
+
+
+
+/* --- NEW TRANSACTION PAGE STYLES --- */
+
+.tab-switcher {
+  background-color: #112240;
+  padding: 0.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-midnight);
+  color: var(--accent-color);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  border: 1px solid var(--border-color);
+}
+
+/* 2. Premium Beneficiary Card (Credit Card Look) */
+.payee-card {
+  background: linear-gradient(135deg, #1d2d50 0%, #112240 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+}
+
+/* Card Hover Effect */
+.payee-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(100, 255, 218, 0.3);
+  box-shadow: 0 15px 35px -5px rgba(2, 12, 27, 0.7);
+}
+
+/* Decorative background circles on card */
+.payee-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(100,255,218,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Holographic Chip Visual */
+.card-chip {
+  width: 40px;
+  height: 30px;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 50%, #fbbf24 100%);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* 3. Improved History Table Row */
+.history-row {
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history-row:hover {
+  background-color: rgba(100, 255, 218, 0.03);
+}
+
+.history-row td {
+  padding: 1.25rem 1rem;
+  vertical-align: middle;
+}
+
+/* --- UPDATED TRANSACTION PAGE STYLES --- */
+
+/* 1. Premium Page Search Bar */
+.page-search-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px; /* Wider search bar */
+}
+
+.page-search-input {
+  width: 100%;
+  background-color: rgba(2, 12, 27, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem 1rem 0.75rem 2.75rem; /* Space for icon */
+  color: white;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.page-search-input:focus {
+  background-color: rgba(2, 12, 27, 0.6);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+  outline: none;
+  width: 100%; /* Ensure it stays full width */
+}
+
+.page-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.page-search-input:focus + .page-search-icon {
+  color: var(--accent-color);
+}
+
+/* 2. "Add New Account" Ghost Card */
+.add-card-ghost {
+  height: 200px; /* Matches .payee-card height exactly */
+  border: 2px dashed var(--border-color);
+  border-radius: 16px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.add-card-ghost:hover {
+  border-color: var(--accent-color);
+  background-color: rgba(100, 255, 218, 0.03);
+  transform: translateY(-5px);
+  color: var(--accent-color);
+}
+
+.add-card-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: inherit;
+}
+
+.add-card-ghost:hover .add-card-icon-box {
+  border-color: var(--accent-color);
+  background-color: rgba(100, 255, 218, 0.1);
+  transform: scale(1.1);
+}
+
+/* 3. Grid Spacing Helper */
+.cards-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem; /* Increased spacing between cards */
+  margin-top: 2rem; /* Increased spacing between header and grid */
+}
+
+
+
+/* --- ACCOUNT PAGE STYLES --- */
+
+/* The Main Digital Card */
+.account-master-card {
+  background: linear-gradient(120deg, #1d4ed8 0%, #0a192f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+}
+
+/* Decorative background shapes */
+.account-master-card::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -50px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(100,255,218,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.balance-toggle-btn {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.balance-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.info-grid-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.info-detail-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.info-detail-box:hover {
+  border-color: var(--accent-color);
+}
+
+/* --- ACCOUNT SETTINGS STYLES --- */
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.settings-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+}
+
+.settings-tile:hover {
+  background-color: rgba(100, 255, 218, 0.05); /* Cyan tint */
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.settings-tile h5 {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.1rem 0;
+}
+
+.settings-tile span {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.settings-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+  transition: all 0.2s;
+}
+
+.settings-tile:hover .settings-icon-box {
+  background-color: var(--accent-color);
+  color: var(--bg-midnight);
+}
+
+/* --- DEBIT CARD 3D STYLES (UPDATED) --- */
+
+/* The Container for 3D Space (Increased Size) */
+.card-scene {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 480px; /* Increased from 420px */
+  height: 300px;    /* Increased from 265px */
+  margin: 0 auto;
+}
+
+/* The Moving Object */
+.card-object {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* Flip State */
+.card-object.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Common Face Styles */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 90%;
+  backface-visibility: hidden; /* Hides the back when facing away */
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem; /* Increased padding for larger card */
+}
+
+/* Background Texture Pattern */
+.card-face::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(100, 255, 218, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(29, 78, 216, 0.1) 0%, transparent 20%);
+  pointer-events: none;
+}
+
+/* The Front Face */
+.card-face-front {
+  z-index: 2;
+}
+
+/* The Back Face (Rotated) */
+.card-face-back {
+  transform: rotateY(180deg);
+  padding: 0; /* Back has distinct layout */
+}
+
+/* Magnetic Strip */
+.magnetic-strip {
+  width: 100%;
+  height: 60px; /* Increased height */
+  background: #1e293b;
+  margin-top: 30px; /* Increased top margin */
+  position: relative;
+}
+
+/* Signature Area */
+.signature-strip {
+  width: 80%;
+  height: 40px;
+  background: #cbd5e1;
+  margin: 20px auto 10px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 10px;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.2rem;
+  color: #334155;
+  position: relative;
+}
+
+/* CVV Box */
+.cvv-display {
+  background: white;
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 1rem;
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  text-align: center;
+}
+
+/* Frozen State (Frost Overlay) */
+.card-frozen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: grayscale(100%) blur(2px);
+  z-index: 10;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* EMV Chip */
+.emv-chip {
+  width: 45px;
+  height: 35px;
+  background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+.emv-chip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(0,0,0,0.2);
+}
+.emv-chip::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+}
+
+/* Toggle Switch Styles */
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  background-color: #233554;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch.active {
+  background-color: var(--accent-color);
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-switch.active .toggle-knob {
+  transform: translateX(22px);
+}
+
+/* --- ACTION BUTTON GRID & STYLES --- */
+
+/* Grid Container to force side-by-side */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Forces two equal columns */
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Base Card Style */
+.action-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* Centers content horizontally */
+  justify-content: center;   /* Centers content vertically */
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03); /* Subtle glass background */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 140px; /* Uniform height */
+}
+
+/* Text Styles */
+.action-card-btn h4 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0.75rem 0 0.25rem 0;
+}
+
+.action-card-btn p {
+  color: var(--text-secondary); /* Light gray */
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* -- DANGER BUTTON (Report Lost) -- */
+.action-card-btn.danger svg {
+  color: #ef4444; /* Red Icon */
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s;
+}
+
+.action-card-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.1); /* Red tint background */
+  border-color: #ef4444;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.3);
+}
+
+.action-card-btn.danger:hover svg {
+  transform: scale(1.1);
+}
+
+/* -- PRIMARY BUTTON (Replace Card) -- */
+.action-card-btn.primary svg {
+  color: #64ffda; /* Cyan Icon */
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s;
+}
+
+.action-card-btn.primary:hover {
+  background: rgba(100, 255, 218, 0.1); /* Cyan tint background */
+  border-color: #64ffda;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -5px rgba(100, 255, 218, 0.3);
+}
+
+.action-card-btn.primary:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Fix "Tap to flip" icon size */
+.card-scene + p svg {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+
+/* --- PROFILE PAGE STYLES (Consolidated & Fixed) --- */
+
+.profile-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .profile-grid-layout {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+/* Profile Sidebar Card */
+.profile-card-sidebar {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  height: fit-content;
+  position: relative;
+}
+
+/* Gradient Cover at the top */
+.profile-cover-gradient {
+  height: 100px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #64ffda 100%);
+  opacity: 0.8;
+}
+
+/* Large Avatar positioning */
+.profile-avatar-xl-container {
+  margin-top: -50px; /* Pulls it up over the banner */
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative; /* Ensures z-index works */
+}
+
+/* --- FIX FOR PROFILE AVATAR VISIBILITY --- */
+
+.profile-avatar-xl {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  
+  /* Creates the "cut-out" effect from the card */
+  border: 5px solid var(--bg-card); 
+  
+  /* High Contrast Gradient: Cyan to Deep Blue */
+  background: linear-gradient(135deg, #64ffda 0%, #1d4ed8 100%);
+  
+  /* White text ensures visibility against the blue */
+  color: #ffffff;
+  
+  font-size: 3rem; /* Larger font size */
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Adds depth */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  
+  /* Text shadow makes the letter distinct */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+/* --- SIDEBAR MENU FIXES --- */
+
+/* 1. Fix Giant Icons: Force size constraint */
+.profile-menu-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+/* 2. Menu items styling */
+.profile-menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.profile-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: white;
+  padding-left: 1.75rem; /* Subtle slide effect on hover */
+}
+
+.profile-menu-btn.active {
+  background-color: rgba(100, 255, 218, 0.05);
+  color: var(--accent-color);
+  border-left-color: var(--accent-color);
+}
+
+/* --- EDIT DETAIL SECTION STYLES --- */
+
+/* Refined "Edit Details" Button */
+.edit-btn-ghost {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-btn-ghost:hover {
+  background: rgba(100, 255, 218, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Form Action Buttons Container */
+.form-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Cancel Button */
+.btn-cancel {
+  padding: 0.4rem 1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancel:hover {
+  color: white;
+}
+
+/* --- TOGGLES --- */
+.switch-checkbox {
+  position: relative;
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  background: #233554;
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.3s;
+}
+.switch-checkbox::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.switch-checkbox:checked {
+  background: var(--accent-color);
+}
+.switch-checkbox:checked::after {
+  transform: translateX(20px);
+}
+
+/* ... existing styles ... */
+
+/* --- STATEMENT PAGE STYLES --- */
+
+/* Summary Cards Grid */
+.statement-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+}
+
+.stat-box h6 {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem 0;
+}
+
+.stat-box p {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  font-family: monospace;
+}
+
+.stat-box.credit p { color: #34d399; } /* Green for money in */
+.stat-box.debit p { color: #f87171; }  /* Red for money out */
+
+/* Statement Header (Account Details Block) */
+.statement-header-box {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-color);
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.statement-meta div {
+  margin-bottom: 0.5rem;
+}
+.statement-meta span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: inline-block;
+  width: 140px;
+}
+.statement-meta strong {
+  color: #fff;
+  font-family: monospace;
+  font-size: 1rem;
+}

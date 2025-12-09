@@ -1,0 +1,595 @@
+/* src/styles/auth.css */
+
+/* Define the palette based on your logo */
+:root {
+  --navy-dark: #0F1626;   /* Inner Circle Background */
+  --navy-light: #1B2A32;  /* Deep Slate / Petrol Blue */
+  --silver-light: #F0F4F8; /* Platinum Text */
+  --silver-dim: #94A3B8;   /* Muted Text */
+  --metallic-accent: #CBD5E1; /* Borders/Accents */
+  --blue-glow: rgba(79, 172, 254, 0.4);
+}
+
+/* 1. Background: Deep Midnight Navy Gradient */
+.auth-container {
+  /* Use min-height so it can grow taller than the screen if the form is long */
+  min-height: 100vh; 
+  width: 100%;
+
+  /* Keep your existing gradient */
+  background: linear-gradient(135deg, #0F1626 0%, #1B2A32 50%, #09101a 100%);
+  background-size: 400% 400%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Add padding so the form has breathing room at the top/bottom when scrolling */
+  padding: 40px 20px; 
+
+  animation: gradientShift 20s ease infinite;
+  
+  /* CRITICAL: Removed 'position: fixed' and 'overflow: hidden' to allow scrolling */
+}
+
+/* Subtle texture overlay for premium feel */
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. The Card: Dark Glassmorphism */
+.auth-card {
+  background: rgba(15, 22, 38, 0.85); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 45px;
+  width: 420px;
+  max-width: 90%;
+  border-radius: 20px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(176, 184, 193, 0.15) inset;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideUpFade 0.6s ease-out;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* 3. Typography: Silver & Platinum */
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  /* Metallic Gradient Text */
+  background: linear-gradient(135deg, #FFFFFF 0%, #B0B8C1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+  font-size: 15px;
+  margin-bottom: 30px;
+  color: var(--silver-dim); /* Muted silver */
+  font-weight: 500;
+}
+
+/* 4. Form Elements: Dark Mode Inputs */
+.auth-form label {
+  color: var(--silver-light); /* Light text for dark bg */
+  font-size: 13px;
+  text-align: left;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  /* Dark input background */
+  background: rgba(0, 0, 0, 0.3); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff; /* White text when typing */
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-form input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.auth-form input:hover {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.auth-form input:focus {
+  outline: none;
+  background: rgba(0, 0, 0, 0.5);
+  border-color: var(--metallic-accent);
+  box-shadow: 
+    0 0 0 4px rgba(176, 184, 193, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* 5. Remember Me & Forgot Password */
+
+/* 1. Container: Forces the two sections to sit side-by-side */
+.remember-forgot-container {
+  display: flex;               /* Enables flexbox layout */
+  justify-content: space-between; /* Pushes items to opposite edges */
+  align-items: center;         /* Vertically centers them */
+  width: 100%;                 /* Ensures it spans the full width of the card */
+  margin-bottom: 25px;         /* Spacing below the row */
+}
+
+/* 2. Remember Me Section: Aligns the checkbox and label */
+.remember-section {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Adds space between the checkbox and the text */
+}
+
+/* 3. Checkbox Styling: Resets margins to prevent stacking */
+.remember-section input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--metallic-accent); /* Keeps your theme color */
+}
+
+/* 4. Label Styling */
+.remember-section label {
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--silver-dim);
+}
+
+/* 5. Forgot Password Link styling */
+.forgot {
+  font-size: 14px;
+  color: var(--metallic-accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* 6. Button: Platinum/Silver Gradient */
+.btn {
+  width: 100%;
+  /* Silver Gradient to pop against the dark blue */
+  background: linear-gradient(135deg, #E2E8F0 0%, #94A3B8 100%);
+  color: #0F1626; /* Dark text for contrast on light button */
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  margin-bottom: 25px;
+  margin-top: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); /* Brighter on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* Bottom Switch Text */
+.switch {
+  color: var(--silver-dim);
+}
+
+.switch a {
+  color: var(--metallic-accent);
+}
+
+.switch a:hover {
+  color: #fff;
+}
+
+.switch a::after {
+  background: linear-gradient(90deg, #E2E8F0, #94A3B8);
+}
+
+/* Error Message (Updated for Dark Theme) */
+.error-message {
+  /* Use a subtle, dark background derived from the card */
+  background: rgba(255, 255, 255, 0.05); 
+  
+  /* Use a light color for the error text */
+  color: var(--silver-light); 
+  
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: left;
+  
+  /* Use a contrasting, yet corporate, accent color for the border */
+  border-left: 4px solid var(--metallic-accent); 
+  
+  /* Add a subtle glow/shadow effect */
+  box-shadow: 0 0 10px rgba(176, 184, 193, 0.1); 
+  
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ... (Remaining styles below) ... */
+
+/* Keep existing animations (SlideUpFade, etc) */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+
+/* src/styles/auth.css */
+
+/* Reuse variables from main.css context */
+:root {
+  --bg-midnight: #0a192f;
+  --bg-card: #112240;
+  --accent-color: #64ffda;
+  --text-primary: #e6f1ff;
+  --text-secondary: #8892b0;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-midnight);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(100, 255, 218, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #0a192f 0%, #020c1b 100%);
+  padding: 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(17, 34, 64, 0.7); 
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top decoration line */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-logo-box {
+  width: 60px;
+  height: 60px;
+  background: rgba(100, 255, 218, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: var(--accent-color);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Form Styling */
+.auth-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.auth-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-input {
+  width: 100%;
+  background-color: rgba(2, 12, 27, 0.5);
+  border: 1px solid #233554;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: var(--accent-color);
+  background-color: rgba(2, 12, 27, 0.8);
+  box-shadow: 0 0 0 4px rgba(100, 255, 218, 0.1);
+}
+
+.btn-auth {
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #64ffda 0%, #4cdbb9 100%);
+  color: #0a192f;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+.btn-auth:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-link {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Admin Specific Badge */
+.admin-badge {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  margin-bottom: 1rem;
+}
+
+/* --- AUTH SELECTION SCREEN --- */
+
+.auth-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .auth-selection-grid {
+    grid-template-columns: 1fr 1fr; /* Side-by-side on larger screens */
+  }
+}
+
+.selection-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.selection-card h3 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+}
+
+.selection-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* User Card Theme (Cyan) */
+.selection-card.user-theme .icon-box {
+  color: var(--accent-color);
+  background: rgba(100, 255, 218, 0.1);
+  border-color: rgba(100, 255, 218, 0.2);
+}
+
+.selection-card.user-theme:hover {
+  background: rgba(100, 255, 218, 0.05);
+  border-color: var(--accent-color);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px rgba(100, 255, 218, 0.2);
+}
+
+/* Admin Card Theme (Red) */
+.selection-card.admin-theme .icon-box {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.selection-card.admin-theme:hover {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: #ef4444;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.3);
+}
+
+/* Shared Icon Box Style */
+.selection-card .icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+
+/* --- AUTH OPTIONS ROW (Remember Me / Forgot Password) --- */
+.auth-options-row {
+  display: flex;
+  justify-content: space-between; /* Pushes items to edges */
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: #8892b0; /* Explicit light gray color */
+  width: 100%;
+}
+
+.auth-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.auth-checkbox-label:hover {
+  color: #e6f1ff; /* White on hover */
+}
+
+/* Custom Checkbox Styling */
+.auth-checkbox {
+  accent-color: var(--accent-color); /* Cyan checkmark */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.auth-forgot-link {
+  color: #8892b0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.auth-forgot-link:hover {
+  color: var(--accent-color); /* Cyan on hover */
+  text-decoration: underline;
+}
+
+/* Fix for the bottom Admin Link visibility */
+.auth-admin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #8892b0 !important; /* Force light color */
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.auth-admin-link:hover {
+  color: var(--accent-color) !important;
+}
+
